@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ language_code }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blue dreams curly hair salon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="texture"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#">Blue dreams curly hair salon</a>
+            <nav>
+                <a href="#about">{{ copy.nav_about }}</a>
+                <a href="#prices">{{ copy.nav_services }}</a>
+                <a href="#hours">{{ copy.nav_hours }}</a>
+                <a href="#reviews">{{ copy.nav_reviews }}</a>
+                <a href="#contact">{{ copy.nav_contact }}</a>
+            </nav>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+                <a href="{{ lang_en_url }}" class="{% if language_code == 'en' %}active{% endif %}">EN</a>
+                <a href="{{ lang_nl_url }}" class="{% if language_code == 'nl' %}active{% endif %}">NL</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-image-wrap">
+                {% if hero_image %}
+                    <img src="{{ hero_image.image.url }}" alt="{{ hero_image.title }}" class="hero-image">
+                {% else %}
+                    <div class="image-placeholder">Upload a hero image from admin</div>
+                {% endif %}
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="hero-content">
+                <p class="kicker">{{ copy.hero_kicker }}</p>
+                <h1>{{ copy.hero_title }}</h1>
+                <p class="subtitle">{{ copy.hero_subtitle }}</p>
+                <div class="hero-actions">
+                    <a href="#prices" class="btn btn-light">{{ copy.hero_cta_prices }}</a>
+                    {% if book_url %}
+                        <a href="{{ book_url }}" target="_blank" rel="noreferrer" class="btn btn-outline-light">{{ copy.hero_cta_book }}</a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about section-card">
+            <div class="about-content">
+                <h2>{{ copy.about_title }}</h2>
+                <p>{{ copy.about_p1 }}</p>
+                <p>{{ copy.about_p2 }}</p>
+                <p>{{ copy.about_p3 }}</p>
+                <p>{{ copy.about_p4 }}</p>
+                <p>{{ copy.about_p5 }}</p>
+            </div>
+            <div class="about-media">
+                {% if about_image %}
+                    <img src="{{ about_image.image.url }}" alt="{{ about_image.title }}">
+                {% else %}
+                    <img src="{% static 'images/about-default.jpg' %}" alt="Curly hair portrait">
+                {% endif %}
+            </div>
+        </section>
+
+        <section id="prices" class="section-card">
+            <div class="section-head">
+                <h2>{{ copy.prices_title }}</h2>
+                <p class="section-subtitle">{{ contact.price_list_note|default:copy.prices_subtitle }}</p>
+            </div>
+
+            <div class="price-filter" role="group" aria-label="{{ copy.prices_filter_label }}">
+                <a class="price-filter-btn {% if not selected_price_category %}active{% endif %}" href="?category=all#prices">
+                    {{ copy.prices_filter_all }}
+                </a>
+                {% for option in price_category_options %}
+                    <a
+                        class="price-filter-btn {% if selected_price_category == option.value %}active{% endif %}"
+                        href="?category={{ option.value }}#prices">
+                        {{ option.label }}
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="price-groups">
+                {% for group in price_groups %}
+                    <article class="price-group">
+                        <h3 class="price-category-title">{{ group.label }}</h3>
+                        <div class="price-list-line">
+                            {% for item in group.items %}
+                                <div class="price-row">
+                                    <div class="price-info">
+                                        <span class="price-item-title">{{ item.title }}</span>
+                                        {% if item.description %}
+                                            <small class="price-item-description">{{ item.description }}</small>
+                                        {% endif %}
+                                    </div>
+                                    <div class="price-value">
+                                        <small class="price-type">{{ item.localized_price_type }}</small>
+                                        <strong>{{ item.formatted_price }}</strong>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </article>
+                {% empty %}
+                    <p class="muted">No price items yet.</p>
+                {% endfor %}
+            </div>
+            {% if book_url %}
+                <a href="{{ book_url }}" target="_blank" rel="noreferrer" class="book-button">{{ copy.book_button }}</a>
+            {% endif %}
+        </section>
+
+        <section id="hours" class="section-card dual-layout">
+            <article>
+                <h2>{{ copy.hours_title }}</h2>
+                <p class="section-subtitle">{{ copy.hours_subtitle }}</p>
+                <div class="hours-list">
+                    {% for day in working_days %}
+                        <div class="hours-row">
+                            <span>{{ day.localized_day_name }}</span>
+                            <strong>{{ day.localized_status }}</strong>
+                        </div>
+                    {% empty %}
+                        <p class="muted">No schedule entered yet.</p>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article id="contact" class="contact-card">
+                <h2>{{ copy.contact_title }}</h2>
+                <p class="section-subtitle">{{ copy.contact_subtitle }}</p>
+                {% if contact %}
+                    <div class="contact-layout">
+                        <div class="contact-list">
+                            <p><span>{{ copy.address }}</span>{{ contact.address }}</p>
+                            <p><span>{{ copy.email }}</span><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+                            <p><span>{{ copy.mobile }}</span><a href="tel:{{ contact.mobile_phone }}">{{ contact.mobile_phone }}</a></p>
+                            {% if contact.instagram_url %}
+                                <p>
+                                    <span>{{ copy.instagram }}</span>
+                                    <a class="instagram-icon" href="{{ contact.instagram_url }}" target="_blank" rel="noreferrer" aria-label="Instagram">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                                        </svg>
+                                    </a>
+                                </p>
+                            {% endif %}
+                        </div>
+
+                        <div class="map-box">
+                            <iframe
+                                title="Google map"
+                                src="https://www.google.com/maps?q={{ contact.address|urlencode }}&output=embed"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                            {% if contact.google_maps_url %}
+                                <a class="btn btn-map" href="{{ contact.google_maps_url }}" target="_blank" rel="noreferrer">{{ copy.map }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="muted">Create one Contact record in admin first.</p>
+                {% endif %}
+            </article>
+        </section>
+
+        <section id="reviews" class="section-card">
+            <div class="section-head">
+                <h2>{{ copy.reviews_title }}</h2>
+                <p class="section-subtitle">{{ copy.reviews_subtitle }}</p>
+            </div>
+            {% if reviews_error %}
+                <p class="muted">{{ reviews_error }}</p>
+            {% endif %}
+            <div class="review-grid">
+                {% for review in google_reviews_page.object_list %}
+                    <article class="review-card">
+                        <p class="review-rating">{{ review.rating }}/5</p>
+                        <p class="review-text">{{ review.text|default:"-" }}</p>
+                        <p class="review-author">{{ review.author_name }} | {{ review.relative_time_description }}</p>
+                    </article>
+                {% empty %}
+                    <p class="muted">{{ copy.reviews_empty }}</p>
+                {% endfor %}
+            </div>
+            {% if google_reviews_page.paginator.num_pages > 1 %}
+                <div class="pagination">
+                    {% if prev_reviews_url %}
+                        <a href="{{ prev_reviews_url }}">{{ copy.reviews_pagination_prev }}</a>
+                    {% else %}
+                        <span class="disabled">{{ copy.reviews_pagination_prev }}</span>
+                    {% endif %}
+
+                    <span class="page-indicator">{{ copy.reviews_page }} {{ google_reviews_page.number }} {{ copy.reviews_of }} {{ google_reviews_page.paginator.num_pages }}</span>
+
+                    {% if next_reviews_url %}
+                        <a href="{{ next_reviews_url }}">{{ copy.reviews_pagination_next }}</a>
+                    {% else %}
+                        <span class="disabled">{{ copy.reviews_pagination_next }}</span>
+                    {% endif %}
+                </div>
+            {% endif %}
+            {% if google_maps_url %}
+                <a href="{{ google_maps_url }}" target="_blank" rel="noreferrer" class="inline-link">{{ copy.reviews_all_google }}</a>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Blue dreams curly hair salon | {{ copy.copyright }}</p>
+    </footer>
+</body>
+</html>
