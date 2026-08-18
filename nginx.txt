@@ -2,6 +2,7 @@ server {
     listen 80;
     listen [::]:80;
     server_name bluedreamssalon.com www.bluedreamssalon.com;
+
     return 301 https://$host$request_uri;
 }
 
@@ -10,7 +11,6 @@ server {
     listen [::]:443 ssl http2;
     server_name bluedreamssalon.com www.bluedreamssalon.com;
 
-    # Use either Let's Encrypt certs OR Cloudflare Origin cert files
     ssl_certificate /etc/ssl/certs/bluedreamssalon.com.pem;
     ssl_certificate_key /etc/ssl/private/bluedreamssalon.com.key;
 
@@ -18,14 +18,14 @@ server {
 
     location /static/ {
         alias /root/bluedream/staticfiles/;
-        access_log off;
         expires 30d;
+        access_log off;
     }
 
     location /media/ {
         alias /root/bluedream/media/;
-        access_log off;
         expires 30d;
+        access_log off;
     }
 
     location / {
@@ -37,9 +37,5 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Real-IP $remote_addr;
-
-        proxy_connect_timeout 60s;
-        proxy_read_timeout 60s;
-        proxy_send_timeout 60s;
     }
 }
