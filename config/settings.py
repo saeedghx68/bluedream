@@ -24,12 +24,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-fz&unvxack2=!yx%#yvc6+wuuped8gl-sy39le=szjua8(mki9'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
     'testserver',
+    'bluereamssalon.com'
+    'www.bluereamssalon.com',
+    '178.105.36.134',
 ]
 
 
