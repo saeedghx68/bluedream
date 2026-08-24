@@ -30,8 +30,8 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
     'testserver',
-    'bluereamssalon.com'
-    'www.bluereamssalon.com',
+    'bluedreamssalon.com',
+    'www.bluedreamssalon.com',
     '178.105.36.134',
 ]
 
