@@ -13,6 +13,22 @@ class Contact(models.Model):
 	google_maps_url = models.URLField()
 	treatwell_booking_url = models.URLField()
 	price_list_note = models.CharField(max_length=255, blank=True)
+	about_text_en = models.TextField(
+		default=(
+			'Specialised in curly hair transformation, I focus on enhancing natural curls, reducing frizz, and creating healthy, defined results tailored to each client.\n\n'
+			'With over 17 years of experience in hairdressing and advanced focus on curly hair techniques, I understand the challenges of managing curls, waves, and textured hair.\n\n'
+			'Each appointment is personalised from consultation to final styling, ensuring your curls look their best, even days after your visit.\n\n'
+			'Whether you are struggling with dryness, frizz, or undefined curls, this is a space where your natural hair is truly understood.'
+		)
+	)
+	about_text_nl = models.TextField(
+		default=(
+			'Gespecialiseerd in krullen transformaties richt ik me op het versterken van natuurlijke krullen, het verminderen van pluis en het creeren van gezonde, gedefinieerde resultaten op maat voor elke klant.\n\n'
+			'Met meer dan 17 jaar ervaring in het kappersvak en een gevorderde focus op krultechnieken begrijp ik de uitdagingen van krullen, golven en getextureerd haar.\n\n'
+			'Elke afspraak is persoonlijk, van consultatie tot eindstyling, zodat je krullen er op hun best uitzien, zelfs dagen na je bezoek.\n\n'
+			'Of je nu worstelt met droogte, pluis of ongedefinieerde krullen, dit is een plek waar je natuurlijke haar echt wordt begrepen.'
+		)
+	)
 
 	class Meta:
 		verbose_name = 'Contact'

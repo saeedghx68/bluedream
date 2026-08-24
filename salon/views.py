@@ -1,7 +1,9 @@
+import re
 from itertools import groupby
 
 from django.conf import settings
 from django.core.paginator import Paginator
+from django.utils.html import escape
 from django.utils.translation import get_language
 from django.views.generic import TemplateView
 
@@ -98,6 +100,22 @@ COPY_BY_LANGUAGE = {
 class HomePageView(TemplateView):
 	template_name = 'salon/home.html'
 
+	@staticmethod
+	def _build_about_html(text):
+		if not text:
+			return ''
+
+		# Preserve rich HTML authored in admin; fallback to paragraphized plain text.
+		if re.search(r'<[a-zA-Z][^>]*>', text):
+			return text
+
+		paragraphs = [
+			escape(paragraph.strip())
+			for paragraph in re.split(r'\n\s*\n+', text)
+			if paragraph.strip()
+		]
+		return ''.join(f'<p>{paragraph}</p>' for paragraph in paragraphs)
+
 	def get_context_data(self, **kwargs):
 		context = super().get_context_data(**kwargs)
 
@@ -125,6 +143,26 @@ class HomePageView(TemplateView):
 		contact = Contact.objects.first()
 		hero_images = SiteImage.objects.filter(section=SiteImage.Section.HERO, is_active=True)
 		about_images = SiteImage.objects.filter(section=SiteImage.Section.ABOUT, is_active=True)
+
+		default_about_text_by_language = {
+			'en': '\n\n'.join([copy['about_p2'], copy['about_p3'], copy['about_p4'], copy['about_p5']]),
+			'nl': '\n\n'.join([
+				COPY_BY_LANGUAGE['nl']['about_p2'],
+				COPY_BY_LANGUAGE['nl']['about_p3'],
+				COPY_BY_LANGUAGE['nl']['about_p4'],
+				COPY_BY_LANGUAGE['nl']['about_p5'],
+			]),
+		}
+
+		about_text_by_language = {
+			'en': contact.about_text_en if contact else '',
+			'nl': contact.about_text_nl if contact else '',
+		}
+		about_text = about_text_by_language.get(language) or default_about_text_by_language.get(language)
+		if not about_text:
+			about_text = default_about_text_by_language['en']
+
+		about_rich_text = self._build_about_html(about_text)
 
 		price_items = PriceItem.objects.filter(is_active=True)
 		valid_categories = {choice[0] for choice in PriceItem.Category.choices}
@@ -224,6 +262,7 @@ class HomePageView(TemplateView):
 				'hero_images': hero_images,
 				'hero_image': hero_images.first(),
 				'about_image': about_images.first(),
+				'about_rich_text': about_rich_text,
 				'book_url': contact.treatwell_booking_url if contact else '',
 				'google_maps_url': place_url or (contact.google_maps_url if contact else ''),
 			}

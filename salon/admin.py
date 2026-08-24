@@ -1,12 +1,36 @@
+from django import forms
 from django.contrib import admin
 from django.utils.html import format_html
+from ckeditor.widgets import CKEditorWidget
 
 from .models import ClientReview, Contact, PriceItem, SiteImage, WorkingDay
 
 
+class ContactAdminForm(forms.ModelForm):
+	class Meta:
+		model = Contact
+		fields = '__all__'
+		widgets = {
+			'about_text_en': CKEditorWidget(config_name='about_editor'),
+			'about_text_nl': CKEditorWidget(config_name='about_editor'),
+		}
+
+
 @admin.register(Contact)
 class ContactAdmin(admin.ModelAdmin):
+	form = ContactAdminForm
 	list_display = ('address', 'email', 'mobile_phone', 'price_list_note', 'instagram_profile')
+	fields = (
+		'address',
+		'email',
+		'mobile_phone',
+		'instagram_url',
+		'google_maps_url',
+		'treatwell_booking_url',
+		'price_list_note',
+		'about_text_en',
+		'about_text_nl',
+	)
 
 	def instagram_profile(self, obj):
 		if not obj.instagram_url:

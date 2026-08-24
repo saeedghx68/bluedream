@@ -1,3 +1,4 @@
 Django==5.2.16
 Pillow==12.3.0
 requests==2.34.2
+django-ckeditor==6.7.2

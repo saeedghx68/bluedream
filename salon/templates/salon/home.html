@@ -58,10 +58,7 @@
             <div class="about-content">
                 <h2>{{ copy.about_title }}</h2>
                 <p>{{ copy.about_p1 }}</p>
-                <p>{{ copy.about_p2 }}</p>
-                <p>{{ copy.about_p3 }}</p>
-                <p>{{ copy.about_p4 }}</p>
-                <p>{{ copy.about_p5 }}</p>
+                {{ about_rich_text|safe }}
             </div>
             <div class="about-media">
                 {% if about_image %}

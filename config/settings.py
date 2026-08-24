@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'ckeditor',
     'salon',
 ]
 
@@ -144,6 +145,26 @@ SITE_NAME = 'Blue dreams curly hair salon'
 GOOGLE_PLACES_API_KEY = os.getenv('GOOGLE_PLACES_API_KEY', '')
 GOOGLE_PLACE_ID = os.getenv('GOOGLE_PLACE_ID', '')
 GOOGLE_PLACE_QUERY = os.getenv('GOOGLE_PLACE_QUERY', 'Blue dreams curly hair salon Amsterdam')
+
+CKEDITOR_CONFIGS = {
+    'about_editor': {
+        'toolbar': [
+            ['Format', 'Font', 'FontSize'],
+            ['Bold', 'Italic', 'Underline', 'RemoveFormat'],
+            ['TextColor', 'BGColor'],
+            ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent'],
+            ['JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'],
+            ['Link', 'Unlink'],
+            ['Undo', 'Redo'],
+            ['Source'],
+        ],
+        'height': 260,
+        'width': '100%',
+        'extraPlugins': ','.join(['justify', 'colorbutton', 'font']),
+        'removePlugins': 'elementspath',
+        'resize_enabled': True,
+    },
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
